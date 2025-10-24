@@ -246,6 +246,7 @@ public abstract partial class FactoryBase
         if (targetDock.VisibleDockables is null)
         {
             targetDock.VisibleDockables = CreateList<IDockable>();
+            targetDock.HiddenDockables = CreateList<IDockable>();
             if (targetDock.VisibleDockables is null)
             {
                 return;

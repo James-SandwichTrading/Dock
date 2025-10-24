@@ -16,6 +16,7 @@ namespace Dock.Model.Mvvm.Core;
 public abstract class DockBase : DockableBase, IDock
 {
     internal readonly INavigateAdapter _navigateAdapter;
+    private IList<IDockable>? _hiddenDockables;
     private IList<IDockable>? _visibleDockables;
     private IDockable? _activeDockable;
     private IDockable? _defaultDockable;
@@ -35,6 +36,14 @@ public abstract class DockBase : DockableBase, IDock
         GoForward = new RelayCommand(() => _navigateAdapter.GoForward());
         Navigate = new RelayCommand<object>(root => _navigateAdapter.Navigate(root, true));
         Close = new RelayCommand(() => _navigateAdapter.Close());
+    }
+
+    /// <inheritdoc/>
+    [DataMember(IsRequired = false, EmitDefaultValue = true)]
+    public IList<IDockable>? HiddenDockables
+    {
+        get => _hiddenDockables;
+        set => SetProperty(ref _hiddenDockables, value);
     }
 
     /// <inheritdoc/>

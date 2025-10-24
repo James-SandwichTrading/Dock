@@ -204,6 +204,7 @@ public abstract partial class FactoryBase : IFactory
             split = CreateProportionalDock();
             split.Title = nameof(IProportionalDock);
             split.VisibleDockables = CreateList<IDockable>();
+            split.HiddenDockables = CreateList<IDockable>();
             CopyDockGroup(dockable, split);
             if (split.VisibleDockables is not null)
             {
@@ -219,6 +220,7 @@ public abstract partial class FactoryBase : IFactory
         var layout = CreateProportionalDock();
         layout.Title = nameof(IProportionalDock);
         layout.VisibleDockables = CreateList<IDockable>();
+        layout.HiddenDockables = CreateList<IDockable>();
         layout.Proportion = containerProportion;
     CopyDockGroup(dock, layout);
 
@@ -342,6 +344,7 @@ public abstract partial class FactoryBase : IFactory
                                     split = CreateProportionalDock();
                                     split.Title = nameof(IProportionalDock);
                                     split.VisibleDockables = CreateList<IDockable>();
+                                    split.HiddenDockables = CreateList<IDockable>();
                                     if (split.VisibleDockables is not null)
                                     {
                                         AddVisibleDockable(split, dockable);
@@ -428,6 +431,7 @@ public abstract partial class FactoryBase : IFactory
                 if (target is IDock dock)
                 {
                     dock.VisibleDockables = CreateList<IDockable>();
+                    dock.HiddenDockables = CreateList<IDockable>();
                     if (dock.VisibleDockables is not null)
                     {
                         AddVisibleDockable(dock, dockable);
@@ -445,6 +449,7 @@ public abstract partial class FactoryBase : IFactory
                 if (target is IDock dock)
                 {
                     dock.VisibleDockables = CreateList<IDockable>();
+                    dock.HiddenDockables = CreateList<IDockable>();
                     if (dockable.Owner is IDocumentDock sourceDocumentDock)
                     {
                         if (target is IDocumentDock targetDocumentDock)
@@ -512,6 +517,7 @@ public abstract partial class FactoryBase : IFactory
         
         root.Title = nameof(IRootDock);
         root.VisibleDockables = CreateList<IDockable>();
+        root.HiddenDockables = CreateList<IDockable>();
         if (root.VisibleDockables is not null && target is not null)
         {
             AddVisibleDockable(root, target);

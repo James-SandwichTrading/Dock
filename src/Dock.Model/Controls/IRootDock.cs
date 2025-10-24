@@ -18,11 +18,6 @@ public interface IRootDock : IDock
     bool IsFocusableRoot { get; set; }
 
     /// <summary>
-    /// Gets or sets hidden dockables.
-    /// </summary>
-    IList<IDockable>? HiddenDockables { get; set; }
-
-    /// <summary>
     /// Gets or sets left pinned dockables.
     /// </summary>
     IList<IDockable>? LeftPinnedDockables { get; set; }

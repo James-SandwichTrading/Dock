@@ -158,6 +158,7 @@ public class DockService : IDockService
         targetToolDock.Title = nameof(IToolDock);
         targetToolDock.Alignment = operation.ToAlignment();
         targetToolDock.VisibleDockables = factory.CreateList<IDockable>();
+        targetToolDock.HiddenDockables = factory.CreateList<IDockable>();
         CopyDockGroup(sourceDockable, targetToolDock);
         
         // Local split into a new (empty) dock: allow per Empty Dock Rule
@@ -180,6 +181,7 @@ public class DockService : IDockService
         var targetDocumentDock = factory.CreateDocumentDock();
         targetDocumentDock.Title = nameof(IDocumentDock);
         targetDocumentDock.VisibleDockables = factory.CreateList<IDockable>();
+        targetDocumentDock.HiddenDockables = factory.CreateList<IDockable>();
         CopyDockGroup(sourceDockable, targetDocumentDock);
         if (sourceDockableOwner is IDocumentDock sourceDocumentDock)
         {

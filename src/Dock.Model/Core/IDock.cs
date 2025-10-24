@@ -11,6 +11,11 @@ namespace Dock.Model.Core;
 public interface IDock : IDockable
 {
     /// <summary>
+    /// Gets or sets hidden dockables.
+    /// </summary>
+    IList<IDockable>? HiddenDockables { get; set; }
+
+    /// <summary>
     /// Gets or sets visible dockables.
     /// </summary>
     IList<IDockable>? VisibleDockables { get; set; }

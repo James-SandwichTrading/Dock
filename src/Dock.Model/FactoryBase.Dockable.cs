@@ -48,6 +48,11 @@ public abstract partial class FactoryBase
         var index = dock.VisibleDockables.IndexOf(dockable);
         if (index < 0)
         {
+            if (dock.HiddenDockables != null && dock.HiddenDockables.Contains(dockable))
+            {
+                RemoveHiddenDockable(dock, dockable);
+                OnDockableRemoved(dockable);
+            }
             return;
         }
 
@@ -1227,6 +1232,19 @@ public abstract partial class FactoryBase
         }
         UpdateIsEmpty(dock);
     }
+
+    /// <summary>
+    /// Removes the dockable from the hidden dockables list of the dock.
+    /// </summary>
+    protected void RemoveHiddenDockable(IDock dock, IDockable dockable)
+    {
+        if (dock.HiddenDockables != null)
+        {
+            dock.HiddenDockables.Remove(dockable);
+        }
+        UpdateIsEmpty(dock);
+    }
+
 
     /// <summary>
     /// Removes all visible dockable of the dock.
